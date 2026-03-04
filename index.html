@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debanjan & Anindita 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, deleteDoc, doc, updateDoc, onSnapshot, query, orderBy, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // ═══════════════════════════════════════════════════
+  // 🔥 PASTE YOUR FIREBASE CONFIG HERE
+  // Get it from: console.firebase.google.com
+  // ═══════════════════════════════════════════════════
+  const firebaseConfig = {
+    apiKey: "AIzaSyBgPp4BvBv5XbwL1Mklp1ikYVsAQJU__FQ",
+    authDomain: "our-story-10e05.firebaseapp.com",
+    projectId: "our-story-10e05",
+    storageBucket: "our-story-10e05.firebasestorage.app",
+    messagingSenderId: "234960745996",
+    appId: "1:234960745996:web:4c42c90d75b0f2dbc1a029",
+    measurementId: "G-6CSG2EJ606"
+  };
+  // ═══════════════════════════════════════════════════
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.$db = db;
+  window.$col = (n) => collection(db, n);
+  window.$add = (col, data) => addDoc(collection(db, col), { ...data, ts: Date.now() });
+  window.$del = (col, id) => deleteDoc(doc(db, col, id));
+  window.$upd = (col, id, data) => updateDoc(doc(db, col, id), data);
+  window.$set = (col, id, data) => setDoc(doc(db, col, id), data);
+  window.$get = (col, id) => getDoc(doc(db, col, id));
+  window.$live = (col, cb, ord = 'ts') => onSnapshot(query(collection(db, col), orderBy(ord, 'desc')), cb);
+  window.$liveDoc = (col, id, cb) => onSnapshot(doc(db, col, id), cb);
+  window.dispatchEvent(new Event('fbReady'));
+</script>
+
+<style>
+:root {
+  --pk: #ff85a1; --pk2: #ffb3c6; --lil: #c084fc; --mint: #34d399;
+  --yel: #fbbf24; --bg: #fff1f5; --card: #ffffff; --text: #4a2535;
+  --muted: #9b6b80; --soft: #fce7f0; --border: #ffd6e7;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; cursor: default; }
+
+/* ── CUSTOM CURSOR ── */
+body * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='18' font-size='18'%3E💕%3C/text%3E%3C/svg%3E") 12 12, auto; }
+
+/* ── FLOATING HEARTS ── */
+#hbg { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.hf { position:absolute; animation:fup linear infinite; opacity:0.12; font-size:1rem; }
+@keyframes fup { 0%{transform:translateY(105vh) rotate(0deg);opacity:0.12} 100%{transform:translateY(-5vh) rotate(360deg);opacity:0} }
+
+/* ── HEADER ── */
+header {
+  position:relative; z-index:2; text-align:center; padding:70px 20px 50px;
+  background: linear-gradient(135deg, #ffe4ed 0%, #eed6ff 40%, #d6eeff 100%);
+  overflow:hidden;
+}
+header::before {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(255,133,161,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 50%, rgba(192,132,252,0.15) 0%, transparent 60%);
+}
+header::after {
+  content:''; display:block; position:absolute; bottom:0; left:0; right:0; height:50px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 50'%3E%3Cpath fill='%23fff1f5' d='M0,25 C480,50 960,0 1440,25 L1440,50 L0,50 Z'/%3E%3C/svg%3E") no-repeat bottom / cover;
+}
+.hbadge { display:inline-block; background:white; border-radius:50px; padding:6px 22px; font-size:0.82rem; font-weight:800; color:var(--pk); margin-bottom:18px; box-shadow:0 4px 18px rgba(255,133,161,0.25); letter-spacing:1px; text-transform:uppercase; animation:pop 0.6s ease; }
+h1.logo { font-family:'Pacifico',cursive; font-size:clamp(2.2rem,7vw,4.5rem); background:linear-gradient(135deg,#ff5580,#a855f7,#3b82f6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:pop 0.8s ease; position:relative; z-index:1; }
+.tagline { font-size:1rem; font-weight:700; color:var(--muted); margin-top:10px; animation:pop 1s ease; position:relative; z-index:1; }
+
+/* ── DAYS TOGETHER HERO ── */
+.days-hero {
+  position:relative; z-index:1; margin-top:30px;
+  display:inline-flex; gap:16px; flex-wrap:wrap; justify-content:center;
+}
+.days-box {
+  background:white; border-radius:24px; padding:20px 28px; text-align:center;
+  box-shadow:0 8px 32px rgba(255,133,161,0.18); border:2px solid var(--border);
+  min-width:90px; animation:pop 1.2s ease;
+}
+.days-num { font-family:'Pacifico',cursive; font-size:2.4rem; color:var(--pk); line-height:1; }
+.days-lbl { font-size:0.72rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; margin-top:5px; }
+
+/* ── NAV ── */
+nav {
+  position:sticky; top:0; z-index:100;
+  display:flex; justify-content:center; gap:6px; flex-wrap:wrap; padding:10px 16px;
+  background:rgba(255,241,245,0.95); backdrop-filter:blur(14px);
+  border-bottom:2.5px dashed var(--pk2); box-shadow:0 2px 12px rgba(255,133,161,0.1);
+}
+nav a {
+  text-decoration:none; font-weight:800; font-size:0.82rem; padding:7px 14px;
+  border-radius:50px; transition:all 0.2s; color:var(--text); background:white;
+  box-shadow:0 2px 8px rgba(255,133,161,0.12); white-space:nowrap;
+}
+nav a:hover { background:var(--pk); color:white; transform:translateY(-2px); box-shadow:0 5px 14px rgba(255,133,161,0.35); }
+
+/* ── SECTIONS ── */
+section { position:relative; z-index:1; max-width:940px; margin:0 auto 70px; padding:0 18px; }
+.sec-title { font-family:'Pacifico',cursive; font-size:1.9rem; text-align:center; margin-bottom:28px; color:var(--pk); }
+.sec-title .emoji { font-size:1.5rem; }
+
+/* ── CARDS ── */
+.card {
+  background:var(--card); border-radius:24px; padding:24px 28px;
+  box-shadow:0 6px 28px rgba(255,133,161,0.1); border:2px solid var(--border);
+  transition:all 0.3s; animation:slideUp 0.5s ease;
+}
+.card:hover { transform:translateY(-3px); box-shadow:0 12px 36px rgba(255,133,161,0.18); }
+@keyframes slideUp { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+@keyframes pop { from{transform:scale(0.85);opacity:0} to{transform:scale(1);opacity:1} }
+
+/* ── BUTTONS ── */
+.btn { background:linear-gradient(135deg,var(--pk),var(--lil)); color:white; border:none; border-radius:50px; padding:11px 26px; font-family:'Nunito',sans-serif; font-size:0.93rem; font-weight:800; cursor:pointer; transition:all 0.2s; box-shadow:0 4px 16px rgba(255,133,161,0.3); }
+.btn:hover { transform:translateY(-2px); box-shadow:0 7px 22px rgba(255,133,161,0.45); }
+.btn-soft { background:var(--soft); color:var(--pk); border:2px solid var(--pk2); border-radius:50px; padding:10px 22px; font-family:'Nunito',sans-serif; font-size:0.9rem; font-weight:800; cursor:pointer; transition:all 0.2s; }
+.btn-soft:hover { background:var(--pk2); }
+.btn-add { display:flex; align-items:center; gap:8px; margin:14px auto 0; background:white; border:2.5px dashed var(--pk); color:var(--pk); border-radius:50px; padding:11px 26px; font-family:'Nunito',sans-serif; font-size:0.9rem; font-weight:800; cursor:pointer; transition:all 0.2s; }
+.btn-add:hover { background:var(--soft); transform:scale(1.03); }
+
+/* ── INPUTS ── */
+input, textarea, select {
+  width:100%; border:2px solid var(--border); border-radius:14px; padding:11px 16px;
+  font-family:'Nunito',sans-serif; font-size:0.93rem; font-weight:600; color:var(--text);
+  background:var(--bg); outline:none; margin-bottom:10px; resize:none; transition:border 0.2s;
+}
+input:focus, textarea:focus, select:focus { border-color:var(--pk); }
+
+/* ── MODAL ── */
+.overlay { display:none; position:fixed; inset:0; z-index:999; background:rgba(74,37,53,0.45); backdrop-filter:blur(6px); justify-content:center; align-items:center; padding:16px; }
+.overlay.on { display:flex; }
+.modal { background:white; border-radius:28px; padding:34px; width:100%; max-width:480px; box-shadow:0 24px 60px rgba(255,133,161,0.3); animation:pop 0.3s ease; border:2px solid var(--border); max-height:90vh; overflow-y:auto; }
+.modal h3 { font-family:'Pacifico',cursive; font-size:1.5rem; color:var(--pk); margin-bottom:20px; text-align:center; }
+.modal-btns { display:flex; gap:10px; margin-top:10px; }
+.modal-btns .btn { flex:2; }
+.modal-btns .btn-soft { flex:1; }
+
+/* ── COUNTDOWN ── */
+.countdown-wrap { display:flex; flex-direction:column; align-items:center; gap:20px; }
+.countdown-boxes { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+.cbox { background:linear-gradient(135deg,#ffe0ec,#f0d0ff); border-radius:20px; padding:18px 22px; text-align:center; min-width:80px; }
+.cnum { font-family:'Pacifico',cursive; font-size:2.2rem; color:var(--pk); line-height:1; }
+.clbl { font-size:0.7rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; margin-top:5px; }
+.date-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center; }
+.date-row input { width:auto; flex:1; min-width:180px; margin:0; }
+
+/* ── TIMELINE ── */
+.timeline { position:relative; padding-left:38px; }
+.timeline::before { content:''; position:absolute; left:12px; top:0; bottom:0; width:3px; background:linear-gradient(to bottom,var(--pk),var(--lil),var(--mint)); border-radius:10px; }
+.titem { position:relative; background:white; border-radius:20px; padding:18px 22px 18px 18px; margin-bottom:16px; box-shadow:0 4px 18px rgba(255,133,161,0.09); border:2px solid transparent; transition:all 0.3s; }
+.titem:hover { border-color:var(--pk2); transform:translateX(6px); }
+.tdot { position:absolute; left:-30px; top:20px; width:18px; height:18px; border-radius:50%; background:linear-gradient(135deg,var(--pk),var(--lil)); border:3px solid white; box-shadow:0 2px 8px rgba(255,133,161,0.4); }
+.tdate { font-size:0.75rem; font-weight:800; color:var(--pk); text-transform:uppercase; letter-spacing:1px; margin-bottom:5px; }
+.ttitle { font-size:1.05rem; font-weight:800; color:var(--text); margin-bottom:3px; }
+.tdesc { font-size:0.9rem; color:var(--muted); font-weight:600; }
+.item-del { position:absolute; top:10px; right:12px; background:none; border:none; cursor:pointer; font-size:1rem; opacity:0.3; transition:opacity 0.2s; }
+.item-del:hover { opacity:0.9; }
+
+/* ── GALLERY ── */
+.gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:14px; }
+.pslot { aspect-ratio:1; border-radius:20px; border:2.5px dashed var(--pk); background:linear-gradient(135deg,#fff0f5,#f5e8ff); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; transition:all 0.3s; overflow:hidden; position:relative; }
+.pslot:hover { transform:scale(1.04); box-shadow:0 8px 26px rgba(255,133,161,0.25); border-style:solid; }
+.pslot.filled { border-style:solid; border-color:var(--pk2); }
+.pslot img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; border-radius:17px; }
+.pslot .pico { font-size:2.2rem; margin-bottom:6px; }
+.pslot .ptxt { font-size:0.78rem; font-weight:700; color:var(--pk); }
+.premove { position:absolute; top:7px; right:7px; background:rgba(255,133,161,0.9); color:white; border:none; border-radius:50%; width:26px; height:26px; font-size:0.8rem; cursor:pointer; display:none; align-items:center; justify-content:center; font-weight:900; }
+.pslot.filled:hover .premove { display:flex; }
+.pcap { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent,rgba(74,20,50,0.7)); color:white; padding:18px 10px 8px; font-size:0.75rem; font-weight:700; opacity:0; transition:opacity 0.2s; border-radius:0 0 17px 17px; }
+.pslot.filled:hover .pcap { opacity:1; }
+.uploading-overlay { position:absolute; inset:0; background:rgba(255,241,245,0.9); display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:17px; font-size:0.85rem; font-weight:700; color:var(--pk); gap:8px; }
+.spin { animation:spin 1s linear infinite; font-size:1.5rem; }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+/* ── LOVE NOTES ── */
+.notes-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+.note { border-radius:20px; padding:22px; position:relative; font-weight:600; line-height:1.6; font-size:0.93rem; box-shadow:0 4px 18px rgba(0,0,0,0.07); transition:all 0.3s; }
+.note:nth-child(odd) { transform:rotate(-1.2deg); }
+.note:nth-child(even) { transform:rotate(1.2deg); }
+.note:hover { transform:rotate(0) scale(1.04) !important; box-shadow:0 8px 28px rgba(0,0,0,0.12); z-index:2; }
+.note .nem { font-size:1.6rem; margin-bottom:8px; display:block; }
+.note .nauthor { font-size:0.72rem; font-weight:800; color:rgba(74,37,53,0.5); margin-top:10px; text-transform:uppercase; letter-spacing:1px; }
+
+/* ── PLAYLIST ── */
+.song-item { display:flex; align-items:center; gap:14px; background:white; border-radius:16px; padding:14px 18px; margin-bottom:10px; box-shadow:0 3px 14px rgba(255,133,161,0.09); border:2px solid transparent; transition:all 0.3s; }
+.song-item:hover { border-color:var(--pk2); transform:translateX(4px); }
+.song-icon { width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,var(--pk),var(--lil)); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
+.song-info { flex:1; }
+.song-title { font-weight:800; font-size:0.95rem; color:var(--text); }
+.song-artist { font-size:0.8rem; color:var(--muted); font-weight:600; margin-top:2px; }
+.song-link { color:var(--pk); text-decoration:none; font-size:0.8rem; font-weight:800; padding:5px 12px; border-radius:50px; background:var(--soft); transition:all 0.2s; white-space:nowrap; }
+.song-link:hover { background:var(--pk); color:white; }
+
+/* ── MESSAGE WALL ── */
+.msg-item { background:white; border-radius:18px; padding:18px 20px; margin-bottom:10px; box-shadow:0 3px 14px rgba(255,133,161,0.09); border-left:4px solid var(--pk); animation:slideUp 0.4s ease; }
+.msg-author { font-size:0.75rem; font-weight:800; color:var(--pk); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+.msg-text { font-weight:600; font-size:0.95rem; line-height:1.6; }
+.msg-time { font-size:0.72rem; color:var(--muted); margin-top:8px; font-weight:600; }
+
+/* ── SPECIAL DATES ── */
+.date-item { display:flex; align-items:center; gap:14px; background:white; border-radius:16px; padding:16px 20px; margin-bottom:10px; box-shadow:0 3px 14px rgba(255,133,161,0.09); transition:all 0.3s; }
+.date-item:hover { transform:translateX(4px); border-left:3px solid var(--pk); }
+.date-badge { background:linear-gradient(135deg,var(--pk),var(--lil)); color:white; border-radius:14px; padding:10px 14px; text-align:center; min-width:52px; flex-shrink:0; }
+.date-badge .dm { font-family:'Pacifico',cursive; font-size:1.1rem; line-height:1; }
+.date-badge .dy { font-size:0.65rem; font-weight:800; opacity:0.85; }
+.date-info { flex:1; }
+.date-name { font-weight:800; font-size:0.98rem; }
+.date-left { font-size:0.78rem; color:var(--muted); font-weight:700; margin-top:3px; }
+
+/* ── MOOD BOARD ── */
+.mood-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.mood-panel { background:white; border-radius:22px; padding:24px; box-shadow:0 6px 24px rgba(255,133,161,0.1); border:2px solid var(--border); text-align:center; }
+.mood-name { font-family:'Pacifico',cursive; font-size:1.2rem; color:var(--pk); margin-bottom:14px; }
+.mood-options { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:14px; }
+.mood-btn { background:var(--soft); border:2px solid transparent; border-radius:50px; padding:8px 14px; font-size:1rem; cursor:pointer; font-family:'Nunito',sans-serif; font-weight:700; transition:all 0.2s; }
+.mood-btn:hover, .mood-btn.active { background:var(--pk); border-color:var(--pk); transform:scale(1.08); }
+.mood-current { font-size:2.5rem; margin:10px 0; }
+.mood-label { font-size:0.85rem; font-weight:700; color:var(--muted); }
+@media(max-width:600px) { .mood-grid { grid-template-columns:1fr; } }
+
+/* ── WISHLIST ── */
+.wish-item { display:flex; align-items:center; gap:14px; background:white; border-radius:16px; padding:16px 20px; margin-bottom:10px; box-shadow:0 3px 14px rgba(255,133,161,0.09); transition:all 0.3s; }
+.wish-item.got { background:linear-gradient(135deg,#ecfdf5,#f0fff8); }
+.wish-who { font-size:0.72rem; font-weight:800; padding:4px 10px; border-radius:50px; background:var(--soft); color:var(--pk); white-space:nowrap; }
+.wish-text { flex:1; font-weight:700; font-size:0.95rem; }
+.wish-item.got .wish-text { text-decoration:line-through; color:#9ca3af; }
+.wish-check { width:28px; height:28px; border-radius:50%; border:2.5px solid var(--pk); background:white; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all 0.3s; font-size:0.9rem; }
+.wish-item.got .wish-check { background:var(--mint); border-color:#059669; color:white; }
+
+/* ── LOVE REASONS ── */
+.reason-card { text-align:center; padding:40px 30px; background:linear-gradient(135deg,#ffe4ed,#eed6ff); border-radius:28px; border:2px solid var(--border); position:relative; overflow:hidden; }
+.reason-card::before { content:'💕'; position:absolute; top:-10px; left:-10px; font-size:5rem; opacity:0.08; }
+.reason-card::after { content:'💕'; position:absolute; bottom:-10px; right:-10px; font-size:5rem; opacity:0.08; }
+.reason-text { font-family:'Pacifico',cursive; font-size:clamp(1.1rem,3vw,1.6rem); color:var(--pk); line-height:1.5; margin:20px 0; min-height:60px; }
+.reason-num { font-size:0.8rem; font-weight:800; color:var(--muted); }
+
+/* ── BIRTHDAYS ── */
+.bday-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.bday-card { background:white; border-radius:22px; padding:26px; text-align:center; box-shadow:0 6px 24px rgba(255,133,161,0.1); border:2px solid var(--border); }
+.bday-avatar { font-size:3rem; margin-bottom:10px; }
+.bday-name { font-family:'Pacifico',cursive; font-size:1.2rem; color:var(--pk); margin-bottom:4px; }
+.bday-date { font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:14px; }
+.bday-countdown { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.bdc { background:linear-gradient(135deg,#ffe0ec,#f0d0ff); border-radius:14px; padding:12px 14px; min-width:52px; }
+.bdc .n { font-family:'Pacifico',cursive; font-size:1.4rem; color:var(--pk); line-height:1; }
+.bdc .l { font-size:0.62rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:3px; }
+@media(max-width:520px) { .bday-grid { grid-template-columns:1fr; } }
+
+/* ── DIARY ── */
+.diary-item { background:white; border-radius:18px; padding:20px 22px; margin-bottom:12px; box-shadow:0 3px 14px rgba(255,133,161,0.09); border-top:4px solid var(--pk2); animation:slideUp 0.4s ease; }
+.diary-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.diary-date { font-size:0.75rem; font-weight:800; color:var(--pk); text-transform:uppercase; letter-spacing:1px; }
+.diary-author { font-size:0.72rem; font-weight:800; color:var(--muted); background:var(--soft); padding:3px 10px; border-radius:50px; }
+.diary-title { font-weight:800; font-size:1rem; margin-bottom:6px; }
+.diary-body { font-size:0.9rem; color:var(--muted); font-weight:600; line-height:1.7; }
+
+/* ── STATS ── */
+.stats-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:16px; }
+.stat-card { background:white; border-radius:22px; padding:22px 18px; text-align:center; box-shadow:0 6px 24px rgba(255,133,161,0.1); border:2px solid var(--border); transition:all 0.3s; }
+.stat-card:hover { transform:translateY(-4px); box-shadow:0 10px 30px rgba(255,133,161,0.18); }
+.stat-icon { font-size:2.2rem; margin-bottom:8px; }
+.stat-num { font-family:'Pacifico',cursive; font-size:2rem; color:var(--pk); line-height:1; }
+.stat-label { font-size:0.75rem; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:5px; }
+
+/* ── BUCKET ── */
+.bucket-item { display:flex; align-items:center; gap:12px; background:white; border-radius:16px; padding:15px 18px; margin-bottom:10px; box-shadow:0 3px 14px rgba(255,133,161,0.09); transition:all 0.3s; }
+.bucket-item.done { background:linear-gradient(135deg,#ecfdf5,#f0fff8); }
+.bucket-item:hover { transform:translateX(4px); }
+.bcheck { width:28px; height:28px; border-radius:50%; border:2.5px solid var(--pk); background:white; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.85rem; flex-shrink:0; transition:all 0.3s; }
+.bucket-item.done .bcheck { background:var(--mint); border-color:#059669; color:white; }
+.btext { flex:1; font-weight:700; }
+.bucket-item.done .btext { text-decoration:line-through; color:#9ca3af; }
+.progress-wrap { background:var(--soft); border-radius:50px; height:10px; margin-bottom:14px; overflow:hidden; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--mint),#059669); border-radius:50px; transition:width 0.6s ease; }
+
+/* ── SYNC STATUS ── */
+.sync-pill { position:fixed; bottom:18px; right:18px; z-index:200; background:white; border-radius:50px; padding:9px 18px; font-size:0.8rem; font-weight:700; box-shadow:0 4px 20px rgba(255,133,161,0.2); border:2px solid var(--border); display:flex; align-items:center; gap:8px; }
+.sdot { width:9px; height:9px; border-radius:50%; background:#34d399; }
+.sdot.off { background:#f59e0b; }
+.sdot.err { background:#f87171; }
+
+/* ── TOAST ── */
+.toast { position:fixed; top:80px; left:50%; transform:translateX(-50%) translateY(-20px); background:white; border-radius:50px; padding:12px 26px; font-weight:800; font-size:0.9rem; color:var(--pk); box-shadow:0 8px 30px rgba(255,133,161,0.3); border:2px solid var(--border); opacity:0; transition:all 0.4s; z-index:300; pointer-events:none; }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ── LOADING ── */
+#loading { position:fixed; inset:0; background:var(--bg); z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; transition:opacity 0.5s; }
+#loading .lheart { font-size:4rem; animation:hbeat 0.8s ease-in-out infinite; }
+@keyframes hbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+#loading p { font-family:'Pacifico',cursive; font-size:1.4rem; color:var(--pk); }
+
+footer { text-align:center; padding:40px 20px 70px; font-size:0.95rem; font-weight:700; color:var(--muted); position:relative; z-index:1; }
+footer span { color:var(--pk); }
+
+/* ── MOBILE RESPONSIVE ── */
+@media (max-width: 600px) {
+  header { padding: 40px 16px 30px; }
+  h1.logo { font-size: 2rem; }
+  .tagline { font-size: 0.9rem; }
+  .days-hero { gap: 10px; margin-top: 20px; }
+  .days-box { padding: 14px 16px; min-width: 70px; }
+  .days-num { font-size: 1.8rem; }
+  .days-lbl { font-size: 0.62rem; }
+  nav { gap: 5px; padding: 8px 10px; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  nav a { font-size: 0.78rem; padding: 6px 12px; white-space: nowrap; flex-shrink: 0; }
+  section { padding: 0 12px; margin-bottom: 48px; }
+  .sec-title { font-size: 1.5rem; margin-bottom: 20px; }
+  .card { padding: 18px 16px; border-radius: 18px; }
+  .countdown-boxes { gap: 10px; }
+  .cbox { padding: 14px 16px; min-width: 68px; border-radius: 16px; }
+  .cnum { font-size: 1.8rem; }
+  .date-row { flex-direction: column; }
+  .date-row input { width: 100%; }
+  .bday-grid { grid-template-columns: 1fr; gap: 14px; }
+  .bday-card { padding: 20px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .notes-grid { grid-template-columns: 1fr; }
+  .note { transform: none !important; }
+  .mood-grid { grid-template-columns: 1fr; gap: 14px; }
+  .mood-panel { padding: 18px 14px; }
+  .mood-btn { padding: 7px 12px; font-size: 1.1rem; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .stat-card { padding: 18px 12px; border-radius: 18px; }
+  .stat-num { font-size: 1.6rem; }
+  .modal { padding: 24px 18px; border-radius: 22px; }
+  .modal h3 { font-size: 1.3rem; }
+  .btn { padding: 12px 20px; font-size: 0.9rem; }
+  .song-item { padding: 12px 14px; gap: 10px; }
+  .wish-item { padding: 13px 14px; gap: 10px; }
+  .diary-item { padding: 16px; }
+  .bucket-item { padding: 13px 14px; }
+  .reason-card { padding: 28px 18px; }
+  .reason-text { font-size: 1.1rem; }
+  .sync-pill { bottom: 12px; right: 12px; padding: 7px 14px; font-size: 0.75rem; }
+  .timeline { padding-left: 28px; }
+  .titem { padding: 14px 16px; }
+  .tdot { left: -22px; width: 14px; height: 14px; top: 16px; }
+  input, textarea, select { font-size: 16px !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loading">
+  <div class="lheart">💕</div>
+  <p>Loading our world...</p>
+</div>
+
+<!-- Floating hearts -->
+<div id="hbg"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Sync pill -->
+<div class="sync-pill" id="syncPill">
+  <div class="sdot" id="sdot"></div>
+  <span id="syncTxt">Connecting...</span>
+</div>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <div class="hbadge">💕 Est. 31 March 2024</div>
+  <h1 class="logo">Debanjan & Anindita</h1>
+  <p class="tagline">our little world, our big love 🌸</p>
+  <div class="days-hero">
+    <div class="days-box"><div class="days-num" id="dDays">0</div><div class="days-lbl">Days</div></div>
+    <div class="days-box"><div class="days-num" id="dHours">0</div><div class="days-lbl">Hours</div></div>
+    <div class="days-box"><div class="days-num" id="dMins">0</div><div class="days-lbl">Minutes</div></div>
+    <div class="days-box"><div class="days-num" id="dSecs">0</div><div class="days-lbl">Seconds</div></div>
+  </div>
+</header>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav>
+  <a href="#countdown">⏰ Next Date</a>
+  <a href="#birthdays">🎂 Birthdays</a>
+  <a href="#timeline">📖 Our Story</a>
+  <a href="#gallery">📸 Gallery</a>
+  <a href="#notes">💌 Notes</a>
+  <a href="#playlist">🎵 Playlist</a>
+  <a href="#messages">💬 Messages</a>
+  <a href="#dates">📅 Special Dates</a>
+  <a href="#mood">🌙 Mood</a>
+  <a href="#wishlist">🎁 Wishlist</a>
+  <a href="#reasons">🌟 Love Reasons</a>
+  <a href="#diary">📝 Diary</a>
+  <a href="#bucket">✨ Bucket List</a>
+  <a href="#stats">📊 Stats</a>
+</nav>
+
+<!-- ═══════════ COUNTDOWN ═══════════ -->
+<section id="countdown" style="padding-top:56px">
+  <div class="sec-title">⏰ Next Date Countdown</div>
+  <div class="card countdown-wrap">
+    <div class="countdown-boxes">
+      <div class="cbox"><div class="cnum" id="cD">--</div><div class="clbl">Days</div></div>
+      <div class="cbox"><div class="cnum" id="cH">--</div><div class="clbl">Hours</div></div>
+      <div class="cbox"><div class="cnum" id="cM">--</div><div class="clbl">Mins</div></div>
+      <div class="cbox"><div class="cnum" id="cS">--</div><div class="clbl">Secs</div></div>
+    </div>
+    <p id="cdLabel" style="font-weight:700;color:var(--muted);font-size:0.88rem;text-align:center"></p>
+    <div class="date-row">
+      <input type="datetime-local" id="cdInput">
+      <button class="btn" onclick="setNextDate()">Set Date 💖</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BIRTHDAYS ═══════════ -->
+<section id="birthdays">
+  <div class="sec-title">🎂 Birthday Countdowns</div>
+  <div class="bday-grid">
+    <div class="bday-card">
+      <div class="bday-avatar">👦</div>
+      <div class="bday-name">Debanjan</div>
+      <div class="bday-date">October 11, 2000</div>
+      <div class="bday-countdown" id="bdDebanjan"></div>
+    </div>
+    <div class="bday-card">
+      <div class="bday-avatar">👧</div>
+      <div class="bday-name">Anindita</div>
+      <div class="bday-date">January 5, 2004</div>
+      <div class="bday-countdown" id="bdAnindita"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TIMELINE ═══════════ -->
+<section id="timeline">
+  <div class="sec-title">📖 Our Story</div>
+  <div class="timeline" id="tlList">
+    <div class="titem"><div class="tdot"></div><div class="tdate">31 March 2024 ✨</div><div class="ttitle">The Day It All Began 💕</div><div class="tdesc">Our beautiful love story started here...</div></div>
+  </div>
+  <button class="btn-add" onclick="openModal('timeline')">✚ Add a Memory</button>
+</section>
+
+<!-- ═══════════ GALLERY ═══════════ -->
+<section id="gallery">
+  <div class="sec-title">📸 Our Photos</div>
+  <div class="gallery-grid" id="gallGrid"></div>
+  <button class="btn-add" onclick="addPhotoSlot()" style="margin-top:18px">✚ Add Photo Slot</button>
+</section>
+
+<!-- ═══════════ LOVE NOTES ═══════════ -->
+<section id="notes">
+  <div class="sec-title">💌 Love Notes</div>
+  <div class="notes-grid" id="notesList"></div>
+  <button class="btn-add" onclick="openModal('note')">✚ Write a Note</button>
+</section>
+
+<!-- ═══════════ PLAYLIST ═══════════ -->
+<section id="playlist">
+  <div class="sec-title">🎵 Our Playlist</div>
+  <div id="songList"></div>
+  <button class="btn-add" onclick="openModal('song')">✚ Add a Song</button>
+</section>
+
+<!-- ═══════════ MESSAGE WALL ═══════════ -->
+<section id="messages">
+  <div class="sec-title">💬 Message Wall</div>
+  <div id="msgList"></div>
+  <div class="card" style="margin-top:14px">
+    <select id="msgWho" style="margin-bottom:10px">
+      <option value="Debanjan">💙 Debanjan</option>
+      <option value="Anindita">💗 Anindita</option>
+    </select>
+    <textarea id="msgText" rows="3" placeholder="Leave a surprise message for each other... 💕"></textarea>
+    <button class="btn" onclick="sendMessage()" style="width:100%">Send Message 💌</button>
+  </div>
+</section>
+
+<!-- ═══════════ SPECIAL DATES ═══════════ -->
+<section id="dates">
+  <div class="sec-title">📅 Special Dates</div>
+  <div id="datesList"></div>
+  <button class="btn-add" onclick="openModal('sdate')">✚ Add a Special Date</button>
+</section>
+
+<!-- ═══════════ MOOD BOARD ═══════════ -->
+<section id="mood">
+  <div class="sec-title">🌙 How Are We Feeling?</div>
+  <div class="mood-grid">
+    <div class="mood-panel">
+      <div class="mood-name">Debanjan 💙</div>
+      <div class="mood-options">
+        <button class="mood-btn" onclick="setMood('deb','😊 Happy')">😊</button>
+        <button class="mood-btn" onclick="setMood('deb','🥰 In Love')">🥰</button>
+        <button class="mood-btn" onclick="setMood('deb','😴 Sleepy')">😴</button>
+        <button class="mood-btn" onclick="setMood('deb','😔 Missing You')">😔</button>
+        <button class="mood-btn" onclick="setMood('deb','🤩 Excited')">🤩</button>
+        <button class="mood-btn" onclick="setMood('deb','😤 Moody')">😤</button>
+        <button class="mood-btn" onclick="setMood('deb','🥺 Needy')">🥺</button>
+        <button class="mood-btn" onclick="setMood('deb','✨ Great')">✨</button>
+      </div>
+      <div class="mood-current" id="moodDebEmoji">💙</div>
+      <div class="mood-label" id="moodDebLabel">Tap to set your mood</div>
+    </div>
+    <div class="mood-panel">
+      <div class="mood-name">Anindita 💗</div>
+      <div class="mood-options">
+        <button class="mood-btn" onclick="setMood('ani','😊 Happy')">😊</button>
+        <button class="mood-btn" onclick="setMood('ani','🥰 In Love')">🥰</button>
+        <button class="mood-btn" onclick="setMood('ani','😴 Sleepy')">😴</button>
+        <button class="mood-btn" onclick="setMood('ani','😔 Missing You')">😔</button>
+        <button class="mood-btn" onclick="setMood('ani','🤩 Excited')">🤩</button>
+        <button class="mood-btn" onclick="setMood('ani','😤 Moody')">😤</button>
+        <button class="mood-btn" onclick="setMood('ani','🥺 Needy')">🥺</button>
+        <button class="mood-btn" onclick="setMood('ani','✨ Great')">✨</button>
+      </div>
+      <div class="mood-current" id="moodAniEmoji">💗</div>
+      <div class="mood-label" id="moodAniLabel">Tap to set your mood</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WISHLIST ═══════════ -->
+<section id="wishlist">
+  <div class="sec-title">🎁 Our Wishlist</div>
+  <div id="wishList"></div>
+  <button class="btn-add" onclick="openModal('wish')">✚ Add a Wish</button>
+</section>
+
+<!-- ═══════════ LOVE REASONS ═══════════ -->
+<section id="reasons">
+  <div class="sec-title">🌟 Reasons I Love You</div>
+  <div class="reason-card" id="reasonCard">
+    <div class="reason-num" id="reasonNum">Click to discover ✨</div>
+    <div class="reason-text" id="reasonText">Press the button below to reveal a reason 💕</div>
+    <button class="btn" onclick="showReason()" style="margin-top:10px">Discover a Reason 💖</button>
+    <br><br>
+    <button class="btn-soft" onclick="openModal('reason')" style="font-size:0.82rem">+ Add Your Own Reason</button>
+  </div>
+</section>
+
+<!-- ═══════════ DIARY ═══════════ -->
+<section id="diary">
+  <div class="sec-title">📝 Our Shared Diary</div>
+  <div id="diaryList"></div>
+  <button class="btn-add" onclick="openModal('diary')">✚ Write a Diary Entry</button>
+</section>
+
+<!-- ═══════════ BUCKET LIST ═══════════ -->
+<section id="bucket">
+  <div class="sec-title">✨ Our Bucket List</div>
+  <div class="progress-wrap"><div class="progress-fill" id="bProg" style="width:0%"></div></div>
+  <p id="bProgLbl" style="text-align:center;font-weight:800;color:#059669;font-size:0.85rem;margin-bottom:16px">0 dreams completed</p>
+  <div id="bucketList"></div>
+  <button class="btn-add" onclick="openModal('bucket')">✚ Add a Dream</button>
+</section>
+
+<!-- ═══════════ STATS ═══════════ -->
+<section id="stats">
+  <div class="sec-title">📊 Our Stats</div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon">💑</div><div class="stat-num" id="sDays">0</div><div class="stat-label">Days Together</div></div>
+    <div class="stat-card"><div class="stat-icon">📸</div><div class="stat-num" id="sPhotos">0</div><div class="stat-label">Photos Taken</div></div>
+    <div class="stat-card"><div class="stat-icon">💌</div><div class="stat-num" id="sNotes">0</div><div class="stat-label">Love Notes</div></div>
+    <div class="stat-card"><div class="stat-icon">💬</div><div class="stat-num" id="sMsgs">0</div><div class="stat-label">Messages Sent</div></div>
+    <div class="stat-card"><div class="stat-icon">🎵</div><div class="stat-num" id="sSongs">0</div><div class="stat-label">Songs Shared</div></div>
+    <div class="stat-card"><div class="stat-icon">✨</div><div class="stat-num" id="sBucket">0</div><div class="stat-label">Dreams Completed</div></div>
+    <div class="stat-card"><div class="stat-icon">📖</div><div class="stat-num" id="sMemories">0</div><div class="stat-label">Memories Added</div></div>
+    <div class="stat-card"><div class="stat-icon">🌟</div><div class="stat-num" id="sReasons">0</div><div class="stat-label">Reasons to Love</div></div>
+  </div>
+</section>
+
+<footer>made with <span>♥</span> just for Debanjan & Anindita 🌸</footer>
+
+<!-- ═══════════ MODAL ═══════════ -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3 id="mTitle">Add</h3>
+    <div id="mBody"></div>
+    <div class="modal-btns">
+      <button class="btn-soft" onclick="closeModal()">Cancel</button>
+      <button class="btn" onclick="saveModal()">Save 💖</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// IMGBB API KEY
+const IMGBB_KEY = '7387642b7eb5065ec4bca0d731e063d9';
+// ═══════════════════════════════════════════════════
+
+// ── FLOATING HEARTS ──────────────────────────────
+const hbg = document.getElementById('hbg');
+['💕','💗','💖','🌸','✨','💫','🎀','💝','🌷'].forEach((e,i) => {
+  const d = document.createElement('div');
+  d.className='hf'; d.textContent=e;
+  d.style.left = (Math.random()*100)+'%';
+  d.style.animationDuration = (9+Math.random()*14)+'s';
+  d.style.animationDelay = (Math.random()*12)+'s';
+  d.style.fontSize = (0.7+Math.random()*1.1)+'rem';
+  hbg.appendChild(d);
+});
+for(let i=0;i<12;i++){
+  const d=document.createElement('div'); d.className='hf';
+  d.textContent=['💕','💗','✨','🌸'][Math.floor(Math.random()*4)];
+  d.style.left=(Math.random()*100)+'%';
+  d.style.animationDuration=(9+Math.random()*14)+'s';
+  d.style.animationDelay=(Math.random()*12)+'s';
+  d.style.fontSize=(0.7+Math.random()*1.1)+'rem';
+  hbg.appendChild(d);
+}
+
+// ── HELPERS ──────────────────────────────────────
+const START = new Date('2024-03-31T00:00:00');
+const $ = id => document.getElementById(id);
+function toast(msg) {
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+function fmt(n){ return String(n).padStart(2,'0'); }
+function timeAgo(ts) {
+  const d = Date.now()-ts, m=60000, h=3600000, day=86400000;
+  if(d<m) return 'just now';
+  if(d<h) return Math.floor(d/m)+'m ago';
+  if(d<day) return Math.floor(d/h)+'h ago';
+  return Math.floor(d/day)+'d ago';
+}
+function fmtDate(ts){ return new Date(ts).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
+
+// ── DAYS TOGETHER ────────────────────────────────
+function updateDaysTogether() {
+  const diff = Date.now() - START;
+  $('dDays').textContent = fmt(Math.floor(diff/86400000));
+  $('dHours').textContent = fmt(Math.floor((diff%86400000)/3600000));
+  $('dMins').textContent = fmt(Math.floor((diff%3600000)/60000));
+  $('dSecs').textContent = fmt(Math.floor((diff%60000)/1000));
+  $('sDays').textContent = Math.floor(diff/86400000);
+}
+setInterval(updateDaysTogether,1000); updateDaysTogether();
+
+// ── BIRTHDAY COUNTDOWNS ──────────────────────────
+function nextBday(month, day) {
+  const now = new Date(); let y = now.getFullYear();
+  let bday = new Date(y, month-1, day);
+  if(bday < now) bday = new Date(y+1, month-1, day);
+  return bday - now;
+}
+function renderBday(elId, month, day) {
+  const diff = nextBday(month,day);
+  const d=Math.floor(diff/86400000), h=Math.floor((diff%86400000)/3600000), m=Math.floor((diff%3600000)/60000);
+  const el=$(elId);
+  el.innerHTML = `<div class="bdc"><div class="n">${d}</div><div class="l">Days</div></div><div class="bdc"><div class="n">${h}</div><div class="l">Hrs</div></div><div class="bdc"><div class="n">${m}</div><div class="l">Mins</div></div>`;
+}
+function updateBdays(){ renderBday('bdDebanjan',10,11); renderBday('bdAnindita',1,5); }
+setInterval(updateBdays,60000); updateBdays();
+
+// ── COUNTDOWN ────────────────────────────────────
+let cdTarget=null, cdInt=null;
+function setNextDate() {
+  const v=$('cdInput').value; if(!v) return;
+  cdTarget=new Date(v);
+  window.$set && window.$set('settings','countdown',{date:v});
+  $('cdLabel').textContent='📅 Counting down to: '+cdTarget.toLocaleString('en-IN');
+  if(cdInt) clearInterval(cdInt);
+  runCd(); cdInt=setInterval(runCd,1000);
+  toast('Date set! 💕');
+}
+function runCd() {
+  if(!cdTarget) return;
+  const diff=cdTarget-new Date();
+  if(diff<=0){ ['cD','cH','cM','cS'].forEach(id=>$(id).textContent='🎉'); return; }
+  $('cD').textContent=fmt(Math.floor(diff/86400000));
+  $('cH').textContent=fmt(Math.floor((diff%86400000)/3600000));
+  $('cM').textContent=fmt(Math.floor((diff%3600000)/60000));
+  $('cS').textContent=fmt(Math.floor((diff%60000)/1000));
+}
+
+// ── MODAL ─────────────────────────────────────────
+let modalType='';
+function openModal(type) {
+  modalType=type;
+  const titles={timeline:'📖 Add a Memory',note:'💌 Write a Love Note',song:'🎵 Add a Song',sdate:'📅 Add Special Date',wish:'🎁 Add a Wish',reason:'🌟 Add a Reason',diary:'📝 Write in Diary',bucket:'✨ Add a Dream'};
+  $('mTitle').textContent=titles[type]||'Add';
+  const bodies={
+    timeline:`<input id="f1" type="date" placeholder="Date"><input id="f2" placeholder="Title (e.g. Our first date 💕)"><textarea id="f3" rows="3" placeholder="Tell the story..."></textarea>`,
+    note:`<select id="f1"><option value="Debanjan">💙 From Debanjan</option><option value="Anindita">💗 From Anindita</option></select><input id="f0" placeholder="Emoji (e.g. 💕)" maxlength="5"><textarea id="f2" rows="4" placeholder="Write something sweet..."></textarea><select id="f3"><option value="linear-gradient(135deg,#fff0a0,#ffe0b0)">🌼 Yellow</option><option value="linear-gradient(135deg,#ffd6e0,#ffb3c6)">🌸 Pink</option><option value="linear-gradient(135deg,#d6f0ff,#c0e8ff)">💙 Blue</option><option value="linear-gradient(135deg,#d6ffd6,#b0f0b0)">🌿 Green</option><option value="linear-gradient(135deg,#f0d6ff,#e0c0ff)">💜 Lilac</option></select>`,
+    song:`<input id="f1" placeholder="Song title 🎵"><input id="f2" placeholder="Artist name"><input id="f3" placeholder="YouTube URL (optional)">`,
+    sdate:`<input id="f1" placeholder="Event name (e.g. Our Anniversary 💕)"><input id="f2" type="date" placeholder="Date">`,
+    wish:`<select id="f0"><option value="Debanjan">💙 Debanjan's Wish</option><option value="Anindita">💗 Anindita's Wish</option></select><input id="f1" placeholder="What do you wish for? 🎁">`,
+    reason:`<select id="f0"><option value="Debanjan">💙 From Debanjan</option><option value="Anindita">💗 From Anindita</option></select><textarea id="f1" rows="3" placeholder="I love you because..."></textarea>`,
+    diary:`<select id="f0"><option value="Debanjan">💙 Debanjan</option><option value="Anindita">💗 Anindita</option></select><input id="f1" placeholder="Entry title"><textarea id="f2" rows="5" placeholder="Write your thoughts..."></textarea>`,
+    bucket:`<input id="f1" placeholder="Something we want to do together... 🌟">`
+  };
+  $('mBody').innerHTML=bodies[type]||'';
+  $('overlay').classList.add('on');
+  setTimeout(()=>{ const el=$('f1')||$('f0'); if(el) el.focus(); },100);
+}
+function closeModal(){ $('overlay').classList.remove('on'); }
+async function saveModal() {
+  const f0=$('f0'), f1=$('f1'), f2=$('f2'), f3=$('f3');
+  const v0=f0?.value, v1=f1?.value?.trim(), v2=f2?.value?.trim(), v3=f3?.value;
+  if(!window.$add){ toast('⚠️ Firebase not connected yet'); return; }
+  try {
+    if(modalType==='timeline'){ if(!v1) return; await window.$add('timeline',{date:v1,title:v1?v1:'',dateStr:v1?new Date(v1).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):fmtDate(Date.now()),desc:v2||''}); }
+    else if(modalType==='note'){ if(!v2) return; await window.$add('notes',{author:v0,emoji:v0||'💕',text:v2,color:v3}); }
+    else if(modalType==='song'){ if(!v1) return; await window.$add('songs',{title:v1,artist:v2||'',url:v3||''}); }
+    else if(modalType==='sdate'){ if(!v1) return; await window.$add('sdates',{name:v1,date:v2}); }
+    else if(modalType==='wish'){ if(!v1) return; await window.$add('wishes',{who:v0,text:v1,done:false}); }
+    else if(modalType==='reason'){ if(!v1) return; await window.$add('reasons',{author:v0,text:v1}); }
+    else if(modalType==='diary'){ if(!v2) return; await window.$add('diary',{author:v0,title:v1||'',body:v2}); }
+    else if(modalType==='bucket'){ if(!v1) return; await window.$add('bucket',{text:v1,done:false}); }
+    toast('Saved! 💕'); closeModal();
+  } catch(e){ toast('Error saving 😢 Check Firebase config'); console.error(e); }
+}
+$('overlay').addEventListener('click', e=>{ if(e.target===$('overlay')) closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+// ── MESSAGE WALL ──────────────────────────────────
+async function sendMessage() {
+  const who=$('msgWho').value, text=$('msgText').value.trim();
+  if(!text||!window.$add) return;
+  await window.$add('messages',{who,text});
+  $('msgText').value='';
+  toast('Message sent! 💌');
+}
+
+// ── MOOD ──────────────────────────────────────────
+async function setMood(who, mood) {
+  if(!window.$set) return;
+  await window.$set('moods', who, {mood, ts:Date.now()});
+  toast('Mood updated! '+mood.split(' ')[0]);
+}
+
+// ── PHOTO UPLOAD (ImgBB) ─────────────────────────
+let photoSlots = [];
+function addPhotoSlot(existingData) {
+  const grid=$('gallGrid');
+  const slot=document.createElement('div'); slot.className='pslot';
+  const id=existingData?.id||(Date.now()+Math.random());
+  slot.dataset.id=id;
+  const inp=document.createElement('input'); inp.type='file'; inp.accept='image/*'; inp.style.display='none';
+  slot.innerHTML=`<div class="pico">📷</div><div class="ptxt">Tap to upload</div><button class="premove" onclick="removePhoto('${id}',event)">✕</button><div class="pcap" id="cap${id}"></div>`;
+  slot.appendChild(inp);
+  slot.addEventListener('click', e=>{ if(e.target.classList.contains('premove')) return; inp.click(); });
+  inp.addEventListener('change', async e=>{
+    const file=e.target.files[0]; if(!file) return;
+    // Show uploading state
+    slot.innerHTML=`<div class="uploading-overlay"><div class="spin">💫</div><span>Uploading...</span></div>`;
+    try {
+      const fd=new FormData(); fd.append('image',file);
+      const res=await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_KEY}`,{method:'POST',body:fd});
+      const data=await res.json();
+      if(!data.success) throw new Error('Upload failed');
+      const url=data.data.url;
+      const caption=prompt('Caption for this photo? (optional)')||'';
+      if(window.$add) await window.$add('photos',{url,caption,id:String(id)});
+      toast('Photo uploaded! 📸');
+    } catch(err){ toast('Upload failed 😢'); slot.innerHTML=`<div class="pico">📷</div><div class="ptxt">Tap to upload</div><button class="premove" onclick="removePhoto('${id}',event)">✕</button>`; slot.appendChild(inp); }
+  });
+  if(existingData?.url){
+    const img=document.createElement('img'); img.src=existingData.url;
+    slot.innerHTML=`<button class="premove" onclick="removePhoto('${existingData.fireId||id}',event,true)">✕</button><div class="pcap" id="cap${id}">${existingData.caption||''}</div>`;
+    slot.insertBefore(img, slot.firstChild); slot.classList.add('filled');
+    slot.appendChild(inp);
+  }
+  grid.appendChild(slot);
+}
+async function removePhoto(id, e, fromFirebase=false) {
+  e.stopPropagation();
+  const slot=document.querySelector(`.pslot[data-id="${id}"]`);
+  if(slot) slot.remove();
+  if(fromFirebase && window.$del) { try { await window.$del('photos',id); } catch(err){} }
+  toast('Photo removed');
+}
+// Init 6 slots
+for(let i=0;i<6;i++) addPhotoSlot();
+
+// ── BUCKET PROGRESS ───────────────────────────────
+function updateBucketProgress(items) {
+  const done=items.filter(x=>x.done).length, total=items.length;
+  const pct=total?(done/total*100):0;
+  $('bProg').style.width=pct+'%';
+  $('bProgLbl').textContent=`${done} of ${total} dreams completed ✨`;
+  $('sBucket').textContent=done;
+}
+
+// ── LOVE REASONS ─────────────────────────────────
+const builtInReasons=[
+  "your smile lights up my entire world 🌞",
+  "you make every ordinary moment magical ✨",
+  "the way you laugh makes me fall deeper every time 💕",
+  "you understand me like no one else ever has 💙",
+  "you make me want to be a better person every day 🌟",
+  "just thinking about you makes me happy 🌸",
+  "your voice is my favourite sound in the world 🎵",
+  "you never fail to make me feel loved 💖",
+  "your kindness is the most beautiful thing about you 🌷",
+  "you are my home, wherever you are 🏡"
+];
+let allReasons=[...builtInReasons], reasonIdx=0;
+function showReason(){
+  if(allReasons.length===0) return;
+  reasonIdx = Math.floor(Math.random()*allReasons.length);
+  $('reasonText').style.opacity=0;
+  setTimeout(()=>{
+    $('reasonText').textContent='I love you because... '+allReasons[reasonIdx];
+    $('reasonNum').textContent=`Reason #${reasonIdx+1} of ${allReasons.length} ✨`;
+    $('reasonText').style.opacity=1;
+    $('reasonText').style.transition='opacity 0.5s';
+  },200);
+}
+
+// ── FIREBASE LISTENERS ────────────────────────────
+function initListeners() {
+  setSyncStatus('live');
+
+  // Timeline
+  window.$live('timeline', snap=>{
+    $('tlList').innerHTML='';
+    const items=[]; snap.forEach(d=>items.push({id:d.id,...d.data()}));
+    items.sort((a,b)=>b.ts-a.ts);
+    if(items.length===0){ $('tlList').innerHTML=`<div class="titem"><div class="tdot"></div><div class="tdate">31 March 2024 ✨</div><div class="ttitle">The Day It All Began 💕</div><div class="tdesc">Our beautiful love story started here...</div></div>`; return; }
+    items.forEach(item=>{
+      const el=document.createElement('div'); el.className='titem';
+      el.innerHTML=`<div class="tdot"></div><div class="tdate">📅 ${item.dateStr||item.date||fmtDate(item.ts)}</div><div class="ttitle">${item.title}</div><div class="tdesc">${item.desc||''}</div><button class="item-del" onclick="delItem('timeline','${item.id}')">🗑️</button>`;
+      $('tlList').appendChild(el);
+    });
+    $('sMemories').textContent=items.length;
+  });
+
+  // Photos (from Firebase)
+  window.$live('photos', snap=>{
+    // Remove filled slots first, keep empty ones
+    document.querySelectorAll('.pslot.filled').forEach(el=>el.remove());
+    snap.forEach(d=>{
+      const data={...d.data(), fireId:d.id};
+      addPhotoSlot(data);
+    });
+    $('sPhotos').textContent=snap.size;
+  });
+
+  // Notes
+  window.$live('notes', snap=>{
+    $('notesList').innerHTML='';
+    snap.forEach(d=>{
+      const item={id:d.id,...d.data()};
+      const el=document.createElement('div'); el.className='note';
+      el.style.background=item.color||'linear-gradient(135deg,#fff0a0,#ffe0b0)';
+      el.innerHTML=`<button class="item-del" onclick="delItem('notes','${item.id}')">🗑️</button><span class="nem">${item.emoji||'💕'}</span>${item.text}<div class="nauthor">— ${item.author||''}</div>`;
+      $('notesList').appendChild(el);
+    });
+    $('sNotes').textContent=snap.size;
+  });
+
+  // Songs
+  window.$live('songs', snap=>{
+    $('songList').innerHTML='';
+    snap.forEach(d=>{
+      const item={id:d.id,...d.data()};
+      const el=document.createElement('div'); el.className='song-item';
+      el.innerHTML=`<div class="song-icon">🎵</div><div class="song-info"><div class="song-title">${item.title}</div><div class="song-artist">${item.artist||''}</div></div>${item.url?`<a class="song-link" href="${item.url}" target="_blank">▶ Play</a>`:''}<button class="item-del" onclick="delItem('songs','${item.id}')">🗑️</button>`;
+      $('songList').appendChild(el);
+    });
+    $('sSongs').textContent=snap.size;
+  });
+
+  // Messages
+  window.$live('messages', snap=>{
+    $('msgList').innerHTML='';
+    const items=[]; snap.forEach(d=>items.push({id:d.id,...d.data()}));
+    items.sort((a,b)=>b.ts-a.ts).forEach(item=>{
+      const el=document.createElement('div'); el.className='msg-item';
+      el.style.borderColor=item.who==='Debanjan'?'#60a0ff':'var(--pk)';
+      el.innerHTML=`<div class="msg-author">${item.who==='Debanjan'?'💙':'💗'} ${item.who}</div><div class="msg-text">${item.text}</div><div class="msg-time">${timeAgo(item.ts)}</div><button class="item-del" onclick="delItem('messages','${item.id}')">🗑️</button>`;
+      $('msgList').appendChild(el);
+    });
+    $('sMsgs').textContent=items.length;
+  });
+
+  // Special Dates
+  window.$live('sdates', snap=>{
+    $('datesList').innerHTML='';
+    const items=[]; snap.forEach(d=>items.push({id:d.id,...d.data()}));
+    items.sort((a,b)=>{ if(!a.date||!b.date) return 0; return new Date(a.date)-new Date(b.date); });
+    items.forEach(item=>{
+      const dt=item.date?new Date(item.date):null;
+      const now=new Date();
+      let daysLeft='';
+      if(dt){
+        const thisYear=new Date(now.getFullYear(), dt.getMonth(), dt.getDate());
+        const nextOcc=thisYear<now?new Date(now.getFullYear()+1,dt.getMonth(),dt.getDate()):thisYear;
+        daysLeft=Math.ceil((nextOcc-now)/86400000)+' days away';
+      }
+      const el=document.createElement('div'); el.className='date-item';
+      el.innerHTML=`<div class="date-badge"><div class="dm">${dt?dt.toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'📅'}</div></div><div class="date-info"><div class="date-name">${item.name}</div><div class="date-left">${daysLeft}</div></div><button class="item-del" onclick="delItem('sdates','${item.id}')">🗑️</button>`;
+      $('datesList').appendChild(el);
+    });
+  });
+
+  // Moods
+  window.$liveDoc('moods','deb', snap=>{ if(snap.exists()){ const m=snap.data().mood||''; $('moodDebEmoji').textContent=m.split(' ')[0]||'💙'; $('moodDebLabel').textContent=m||''; } });
+  window.$liveDoc('moods','ani', snap=>{ if(snap.exists()){ const m=snap.data().mood||''; $('moodAniEmoji').textContent=m.split(' ')[0]||'💗'; $('moodAniLabel').textContent=m||''; } });
+
+  // Wishlist
+  window.$live('wishes', snap=>{
+    $('wishList').innerHTML='';
+    snap.forEach(d=>{
+      const item={id:d.id,...d.data()};
+      const el=document.createElement('div'); el.className='wish-item'+(item.done?' got':'');
+      el.innerHTML=`<div class="wish-check" onclick="toggleWish('${item.id}',${item.done})">${item.done?'✓':''}</div><span class="wish-who">${item.who==='Debanjan'?'💙 Deb':'💗 Ani'}</span><span class="wish-text">${item.text}</span><button class="item-del" onclick="delItem('wishes','${item.id}')">🗑️</button>`;
+      $('wishList').appendChild(el);
+    });
+  });
+
+  // Reasons
+  window.$live('reasons', snap=>{
+    const custom=[]; snap.forEach(d=>custom.push(d.data().text));
+    allReasons=[...builtInReasons,...custom];
+    $('sReasons').textContent=allReasons.length;
+  });
+
+  // Diary
+  window.$live('diary', snap=>{
+    $('diaryList').innerHTML='';
+    const items=[]; snap.forEach(d=>items.push({id:d.id,...d.data()}));
+    items.sort((a,b)=>b.ts-a.ts).forEach(item=>{
+      const el=document.createElement('div'); el.className='diary-item';
+      el.innerHTML=`<div class="diary-header"><div class="diary-date">${fmtDate(item.ts)}</div><div class="diary-author">${item.author==='Debanjan'?'💙':'💗'} ${item.author}</div></div><div class="diary-title">${item.title||''}</div><div class="diary-body">${item.body}</div><button class="item-del" onclick="delItem('diary','${item.id}')">🗑️</button>`;
+      $('diaryList').appendChild(el);
+    });
+  });
+
+  // Bucket List
+  window.$live('bucket', snap=>{
+    $('bucketList').innerHTML='';
+    const items=[]; snap.forEach(d=>items.push({id:d.id,...d.data()}));
+    items.sort((a,b)=>a.ts-b.ts).forEach(item=>{
+      const el=document.createElement('div'); el.className='bucket-item'+(item.done?' done':'');
+      el.innerHTML=`<div class="bcheck" onclick="toggleBucket('${item.id}',${item.done})">${item.done?'✓':''}</div><span class="btext">${item.text}</span><button class="item-del" onclick="delItem('bucket','${item.id}')">🗑️</button>`;
+      $('bucketList').appendChild(el);
+    });
+    updateBucketProgress(items);
+  });
+
+  // Countdown setting
+  window.$liveDoc('settings','countdown', snap=>{
+    if(snap.exists()){
+      const v=snap.data().date;
+      $('cdInput').value=v; cdTarget=new Date(v);
+      $('cdLabel').textContent='📅 Counting down to: '+cdTarget.toLocaleString('en-IN');
+      if(cdInt) clearInterval(cdInt);
+      runCd(); cdInt=setInterval(runCd,1000);
+    }
+  });
+}
+
+// ── ACTIONS ───────────────────────────────────────
+async function delItem(col, id){ if(window.$del){ await window.$del(col,id); toast('Deleted 🗑️'); } }
+async function toggleWish(id, cur){ if(window.$upd) await window.$upd('wishes',id,{done:!cur}); }
+async function toggleBucket(id, cur){ if(window.$upd){ await window.$upd('bucket',id,{done:!cur}); if(!cur) toast('Dream achieved! 🎉'); } }
+
+// ── SYNC STATUS ───────────────────────────────────
+function setSyncStatus(status){
+  const dot=$('sdot'), txt=$('syncTxt');
+  if(status==='live'){ dot.className='sdot'; txt.textContent='Live ✓'; }
+  else if(status==='offline'){ dot.className='sdot off'; txt.textContent='Offline'; }
+  else { dot.className='sdot err'; txt.textContent='Setup needed'; }
+}
+
+// ── INIT ──────────────────────────────────────────
+window.addEventListener('fbReady', ()=>{
+  $('loading').style.opacity='0';
+  setTimeout(()=>$('loading').style.display='none',500);
+  initListeners();
+  setSyncStatus('live');
+});
+// Fallback if Firebase config not set
+setTimeout(()=>{
+  if(!window._firebaseReady){
+    $('loading').style.opacity='0';
+    setTimeout(()=>$('loading').style.display='none',500);
+    setSyncStatus('err');
+    toast('⚠️ Add Firebase config to go live!');
+  }
+},4000);
+</script>
+</body>
+</html>
